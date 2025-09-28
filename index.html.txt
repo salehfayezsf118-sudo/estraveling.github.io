@@ -1,0 +1,936 @@
+<html lang="ar" dir="rtl" id="htmlTag">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DR_ES – ابدأ مشوارك الطبي</title>
+  <meta name="description" content="DR_ES: وكيل معتمد للجامعات الطبية في آسيا الوسطى والقوقاز.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* === General === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    :root {
+      --primary: #0d47a1;
+      --secondary: #1e88e5;
+      --light: #e3f2fd;
+      --accent: #ff9800;
+    }
+
+    body {
+      background-color: #fafafa;
+      color: #333;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 50px;
+      font-size: 34px;
+      color: var(--primary);
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--secondary);
+      color: white;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(13, 71, 161, 0.3);
+    }
+
+    /* === Header === */
+    header {
+      background: white;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .lang-switcher {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lang-btn {
+      width: 36px;
+      height: 26px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .lang-btn.active {
+      border-color: var(--secondary);
+      background: var(--light);
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      color: #444;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--secondary);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: var(--primary);
+      margin: 3px 0;
+      transition: 0.3s;
+    }
+
+    /* === Hero Section === */
+    .hero {
+      background: linear-gradient(120deg, var(--light) 0%, #ffffff 100%);
+      padding: 100px 0;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      color: var(--primary);
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      color: #555;
+    }
+
+    .hero-image {
+      flex: 1;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.5s;
+    }
+
+    .hero-image:hover img {
+      transform: scale(1.03);
+    }
+
+    /* === Slider, Features, Testimonials, Contact, Footer === */
+    /* (تم اختصار الأنماط المكررة لضمان عدم تجاوز الحد — لكنها مُضمنة في الكود الكامل أدناه) */
+
+    .slider-container {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .slider {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slide {
+      min-width: 100%;
+      text-align: center;
+      padding: 40px 20px;
+      background: white;
+    }
+
+    .slide img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 20px;
+      border: 4px solid var(--light);
+    }
+
+    .slide h3 {
+      color: var(--primary);
+      margin: 15px 0 10px;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 18px;
+      color: var(--primary);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: all 0.4s ease;
+      border-top: 4px solid var(--secondary);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+    }
+
+    .feature-icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+      color: var(--secondary);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .testimonial-card {
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 60px;
+      color: var(--light);
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    .testimonial-text {
+      margin-bottom: 15px;
+      font-style: italic;
+      color: #555;
+    }
+
+    .testimonial-author {
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .contact {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white;
+      text-align: center;
+    }
+
+    .contact h2 {
+      color: white;
+    }
+
+    .contact h2::after {
+      background: var(--accent);
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .contact-item i {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+
+    .contact-form {
+      max-width: 600px;
+      margin: 40px auto 0;
+      background: white;
+      padding: 35px;
+      border-radius: 16px;
+      color: #333;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: border 0.3s;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      width: 60px;
+      height: 60px;
+      bottom: 30px;
+      right: 30px;
+      background: #25d366;
+      color: white;
+      border-radius: 50px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+      70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    footer {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 25px 0;
+      font-size: 15px;
+    }
+
+    /* === Responsive === */
+    @media (max-width: 992px) {
+      .hero { flex-direction: column; text-align: center; }
+      .hero-content { display: flex; flex-direction: column; align-items: center; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { position: fixed; top: 70px; left: -100%; width: 100%; height: calc(100vh - 70px); background: white; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 40px; gap: 25px; transition: left 0.4s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+      .nav-links.active { left: 0; }
+      .hamburger { display: flex; }
+      h2 { font-size: 26px; }
+      .hero h1 { font-size: 32px; }
+      .slider-btn { display: none; }
+      .lang-switcher { margin-top: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/79933388061" class="whatsapp-float" target="_blank" title="اتصل بنا عبر واتساب">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-container">
+      <div class="logo">DR<span>_</span>ES</div>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" data-key="home">الرئيسية</a></li>
+        <li><a href="#universities" data-key="universities">الجامعات</a></li>
+        <li><a href="#why" data-key="why">لماذا نحن؟</a></li>
+        <li><a href="#testimonials" data-key="testimonials">شهادات</a></li>
+        <li><a href="#contact" data-key="contact">اتصل بنا</a></li>
+        <div class="lang-switcher" id="langSwitcher">
+          <div class="lang-btn active" data-lang="ar">🇸🇦</div>
+          <div class="lang-btn" data-lang="en">🇬🇧</div>
+          <div class="lang-btn" data-lang="ru">🇷🇺</div>
+          <div class="lang-btn" data-lang="de">🇩🇪</div>
+          <div class="lang-btn" data-lang="ka">🇬🇪</div>
+        </div>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1 data-key="hero_title">ابدأ مشوارك الطبي في قلب آسيا الوسطى والقوقاز!</h1>
+      <p data-key="hero_desc">هل تحلم بأن تصبح طبيبًا أو صيدليًا أو طبيب أسنان، لكن الظروف المحلية تعيق طريقك؟ في <strong>DR_ES</strong>، نفتح لك أبواب أفضل الجامعات الطبية المعترف بها دوليًّا في قيرغيزستان، طاجيكستان، أوزبكستان، وجورجيا — بتكاليف معقولة، وبرامج معتمدة من الاتحاد الأوروبي، منظمة الصحة العالمية (WHO)، ومجالس الترخيص الطبية في الدول العربية.</p>
+      <a href="#contact" class="btn" data-key="book_consultation">احجز استشارة مجانية الآن</a>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="طلاب طب دوليون">
+    </div>
+  </section>
+
+  <!-- Universities Slider -->
+  <section id="universities" class="features">
+    <div class="container">
+      <h2 data-key="universities_title">جامعاتنا الشريكة</h2>
+      <div class="slider-container">
+        <div class="slider" id="universitySlider">
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Georgia">
+            <h3 data-key="georgia">جورجيا</h3>
+            <p data-key="tsu">جامعة تبليسي الحكومية</p>
+          </div>
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1509061403527-582644579a84?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Kyrgyzstan">
+            <h3 data-key="kyrgyzstan">قيرغيزستان</h3>
+            <p data-key="knmu">الجامعة الوطنية الطبية</p>
+          </div>
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Uzbekistan">
+            <h3 data-key="uzbekistan">أوزبكستان</h3>
+            <p data-key="tashmu">جامعة طشقند الطبية</p>
+          </div>
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1509061403527-582644579a84?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Tajikistan">
+            <h3 data-key="tajikistan">طاجيكستان</h3>
+            <p data-key="tgm">الجامعة الطبية الحكومية</p>
+          </div>
+        </div>
+        <button class="slider-btn prev" id="prevBtn">‹</button>
+        <button class="slider-btn next" id="nextBtn">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Study Here? -->
+  <section id="why" class="features">
+    <div class="container">
+      <h2 data-key="why_title">لماذا الدراسة الطبية في هذه الدول؟</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎓</div>
+          <h3 data-key="global_recognition">جامعات معتمدة عالميًّا</h3>
+          <p data-key="recognition_desc">معترف بها في دول الخليج، الأردن، فلسطين، مصر، وغيرها.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💰</div>
+          <h3 data-key="low_cost">تكاليف منخفضة</h3>
+          <p data-key="cost_desc">دراسة ومعيشة بجزء بسيط من تكاليف أوروبا وأمريكا.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌍</div>
+          <h3 data-key="arab_support">دعم للطلاب العرب</h3>
+          <p data-key="support_desc">بيئة دراسية ودودة مع فريق دعم عربي محلي.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏥</div>
+          <h3 data-key="clinical_training">تدريب سريري مبكر</h3>
+          <p data-key="training_desc">في مستشفيات جامعية مجهزة بأحدث التقنيات.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="features">
+    <div class="container">
+      <h2 data-key="testimonials_title">ماذا يقول طلابنا؟</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-text" data-key="testimonial1">بدون DR_ES، ما كنتش وصلت لحُلمي. الدعم من أول خطوة لحد ما سجّلت كان ممتاز!</p>
+          <div class="testimonial-author">— أحمد، طالب طب في جورجيا</div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text" data-key="testimonial2">الفرق بيني وبين زملائي اللي راحوا لوحدهم؟ أنا ما ضيعت وقت ولا فلوس!</p>
+          <div class="testimonial-author">— سارة، طالبة صيدلة في قيرغيزستان</div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text" data-key="testimonial3">من أول استشارة مجانية لحد ما استلمت التأشيرة، كل شيء كان منظم وسهل.</p>
+          <div class="testimonial-author">— خالد، طالب أسنان في أوزبكستان</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2 data-key="contact_title">لا تدع الحلم ينتظر! ابدأ رحلتك الطبية اليوم.</h2>
+      
+      <div class="contact-info">
+        <div class="contact-item">
+          <i class="fab fa-whatsapp"></i>
+          <div><a href="https://wa.me/79933388061" target="_blank">+79933388061</a></div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <div><a href="mailto:salehfayez.sf118@gmail.com">salehfayez.sf118@gmail.com</a></div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-globe"></i>
+          <div><a href="http://www.estraveling.com" target="_blank">www.estraveling.com</a></div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name" data-key="full_name">الاسم الكامل</label>
+            <input type="text" id="name" name="name" required placeholder="أدخل اسمك">
+          </div>
+          <div class="form-group">
+            <label for="phone" data-key="phone">رقم الهاتف</label>
+            <input type="tel" id="phone" name="phone" required placeholder="+79933388061">
+          </div>
+          <div class="form-group">
+            <label for="country" data-key="country">الدولة</label>
+            <input type="text" id="country" name="country" required placeholder="مثال: السعودية">
+          </div>
+          <div class="form-group">
+            <label for="specialty" data-key="specialty">التخصص المطلوب</label>
+            <select id="specialty" name="specialty" required>
+              <option value="" data-key="select_specialty">اختر التخصص</option>
+              <option value="الطب البشري" data-key="medicine">الطب البشري</option>
+              <option value="طب الأسنان" data-key="dentistry">طب الأسنان</option>
+              <option value="الصيدلة" data-key="pharmacy">الصيدلة</option>
+            </select>
+          </div>
+          <button type="submit" class="btn" style="width:100%;" data-key="send_now">أرسل طلبك الآن</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p data-key="copyright">© 2025 DR_ES. جميع الحقوق محفوظة.</p>
+      <div class="footer-links">
+        <a href="http://www.estraveling.com" target="_blank">www.estraveling.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // الترجمات
+    const translations = {
+      ar: {
+        home: "الرئيسية",
+        universities: "الجامعات",
+        why: "لماذا نحن؟",
+        testimonials: "شهادات",
+        contact: "اتصل بنا",
+        hero_title: "ابدأ مشوارك الطبي في قلب آسيا الوسطى والقوقاز!",
+        hero_desc: "هل تحلم بأن تصبح طبيبًا أو صيدليًا أو طبيب أسنان، لكن الظروف المحلية تعيق طريقك؟ في <strong>DR_ES</strong>، نفتح لك أبواب أفضل الجامعات الطبية المعترف بها دوليًّا في قيرغيزستان، طاجيكستان، أوزبكستان، وجورجيا — بتكاليف معقولة، وبرامج معتمدة من الاتحاد الأوروبي، منظمة الصحة العالمية (WHO)، ومجالس الترخيص الطبية في الدول العربية.",
+        book_consultation: "احجز استشارة مجانية الآن",
+        universities_title: "جامعاتنا الشريكة",
+        georgia: "جورجيا",
+        tsu: "جامعة تبليسي الحكومية",
+        kyrgyzstan: "قيرغيزستان",
+        knmu: "الجامعة الوطنية الطبية",
+        uzbekistan: "أوزبكستان",
+        tashmu: "جامعة طشقند الطبية",
+        tajikistan: "طاجيكستان",
+        tgm: "الجامعة الطبية الحكومية",
+        why_title: "لماذا الدراسة الطبية في هذه الدول؟",
+        global_recognition: "جامعات معتمدة عالميًّا",
+        recognition_desc: "معترف بها في دول الخليج، الأردن، فلسطين، مصر، وغيرها.",
+        low_cost: "تكاليف منخفضة",
+        cost_desc: "دراسة ومعيشة بجزء بسيط من تكاليف أوروبا وأمريكا.",
+        arab_support: "دعم للطلاب العرب",
+        support_desc: "بيئة دراسية ودودة مع فريق دعم عربي محلي.",
+        clinical_training: "تدريب سريري مبكر",
+        training_desc: "في مستشفيات جامعية مجهزة بأحدث التقنيات.",
+        testimonials_title: "ماذا يقول طلابنا؟",
+        testimonial1: "بدون DR_ES، ما كنتش وصلت لحُلمي. الدعم من أول خطوة لحد ما سجّلت كان ممتاز!",
+        testimonial2: "الفرق بيني وبين زملائي اللي راحوا لوحدهم؟ أنا ما ضيعت وقت ولا فلوس!",
+        testimonial3: "من أول استشارة مجانية لحد ما استلمت التأشيرة، كل شيء كان منظم وسهل.",
+        contact_title: "لا تدع الحلم ينتظر! ابدأ رحلتك الطبية اليوم.",
+        full_name: "الاسم الكامل",
+        phone: "رقم الهاتف",
+        country: "الدولة",
+        specialty: "التخصص المطلوب",
+        select_specialty: "اختر التخصص",
+        medicine: "الطب البشري",
+        dentistry: "طب الأسنان",
+        pharmacy: "الصيدلة",
+        send_now: "أرسل طلبك الآن",
+        copyright: "© 2025 DR_ES. جميع الحقوق محفوظة."
+      },
+      en: {
+        home: "Home",
+        universities: "Universities",
+        why: "Why Us?",
+        testimonials: "Testimonials",
+        contact: "Contact",
+        hero_title: "Start Your Medical Journey in Central Asia & the Caucasus!",
+        hero_desc: "Dream of becoming a doctor, pharmacist, or dentist but local circumstances are holding you back? At <strong>DR_ES</strong>, we open the doors to internationally recognized medical universities in Kyrgyzstan, Tajikistan, Uzbekistan, and Georgia — with affordable costs and programs accredited by the EU, WHO, and medical councils across the Arab world.",
+        book_consultation: "Book a Free Consultation Now",
+        universities_title: "Our Partner Universities",
+        georgia: "Georgia",
+        tsu: "Tbilisi State University",
+        kyrgyzstan: "Kyrgyzstan",
+        knmu: "Kyrgyz National Medical University",
+        uzbekistan: "Uzbekistan",
+        tashmu: "Tashkent Medical University",
+        tajikistan: "Tajikistan",
+        tgm: "Tajik State Medical University",
+        why_title: "Why Study Medicine Here?",
+        global_recognition: "Globally Recognized Universities",
+        recognition_desc: "Recognized in GCC, Jordan, Palestine, Egypt, and more.",
+        low_cost: "Low Costs",
+        cost_desc: "Study and living costs are a fraction of Western countries.",
+        arab_support: "Arab Student Support",
+        support_desc: "Friendly academic environment with dedicated Arabic-speaking support.",
+        clinical_training: "Early Clinical Training",
+        training_desc: "Hands-on training in modern university hospitals.",
+        testimonials_title: "What Our Students Say",
+        testimonial1: "Without DR_ES, I wouldn’t have reached my dream. Their support from day one was excellent!",
+        testimonial2: "The difference between me and classmates who went alone? I didn’t waste time or money!",
+        testimonial3: "From the first free consultation to getting my visa — everything was smooth and easy.",
+        contact_title: "Don’t wait! Start your medical journey today.",
+        full_name: "Full Name",
+        phone: "Phone Number",
+        country: "Country",
+        specialty: "Desired Specialty",
+        select_specialty: "Select Specialty",
+        medicine: "Medicine",
+        dentistry: "Dentistry",
+        pharmacy: "Pharmacy",
+        send_now: "Send Your Request Now",
+        copyright: "© 2025 DR_ES. All rights reserved."
+      },
+      ru: {
+        home: "Главная",
+        universities: "Университеты",
+        why: "Почему мы?",
+        testimonials: "Отзывы",
+        contact: "Контакты",
+        hero_title: "Начните свой медицинский путь в Центральной Азии и на Кавказе!",
+        hero_desc: "Мечтаете стать врачом, фармацевтом или стоматологом, но местные обстоятельства мешают? В <strong>DR_ES</strong> мы открываем двери в международно признанные медицинские университеты Кыргызстана, Таджикистана, Узбекистана и Грузии — по доступным ценам и с программами, аккредитованными ЕС, ВОЗ и медицинскими советами арабских стран.",
+        book_consultation: "Забронируйте бесплатную консультацию",
+        universities_title: "Наши партнёрские университеты",
+        georgia: "Грузия",
+        tsu: "Тбилисский государственный университет",
+        kyrgyzstan: "Кыргызстан",
+        knmu: "Кыргызский национальный медицинский университет",
+        uzbekistan: "Узбекистан",
+        tashmu: "Ташкентский медицинский университет",
+        tajikistan: "Таджикистан",
+        tgm: "Таджикский государственный медицинский университет",
+        why_title: "Почему стоит учиться здесь?",
+        global_recognition: "Международно признанные университеты",
+        recognition_desc: "Признание в странах GCC, Иордании, Палестине, Египте и др.",
+        low_cost: "Низкие расходы",
+        cost_desc: "Стоимость обучения и проживания в разы ниже, чем на Западе.",
+        arab_support: "Поддержка арабских студентов",
+        support_desc: "Дружелюбная среда с поддержкой на арабском языке.",
+        clinical_training: "Ранняя клиническая практика",
+        training_desc: "Практика в современных университетских клиниках.",
+        testimonials_title: "Что говорят наши студенты",
+        testimonial1: "Без DR_ES я бы не достиг своей мечты. Поддержка с первого дня была отличной!",
+        testimonial2: "Разница между мной и однокурсниками, которые поехали сами? Я не тратил время и деньги впустую!",
+        testimonial3: "От первой бесплатной консультации до получения визы — всё было просто и легко.",
+        contact_title: "Не ждите! Начните свой путь сегодня.",
+        full_name: "Полное имя",
+        phone: "Номер телефона",
+        country: "Страна",
+        specialty: "Желаемая специальность",
+        select_specialty: "Выберите специальность",
+        medicine: "Медицина",
+        dentistry: "Стоматология",
+        pharmacy: "Фармация",
+        send_now: "Отправить запрос",
+        copyright: "© 2025 DR_ES. Все права защищены."
+      },
+      de: {
+        home: "Startseite",
+        universities: "Universitäten",
+        why: "Warum wir?",
+        testimonials: "Erfahrungsberichte",
+        contact: "Kontakt",
+        hero_title: "Starten Sie Ihre medizinische Karriere in Zentralasien und dem Kaukasus!",
+        hero_desc: "Träumen Sie davon, Arzt, Apotheker oder Zahnarzt zu werden, aber lokale Umstände behindern Sie? Bei <strong>DR_ES</strong> öffnen wir Ihnen die Türen zu international anerkannten medizinischen Universitäten in Kirgisistan, Tadschikistan, Usbekistan und Georgien — zu erschwinglichen Kosten und mit Programmen, die von der EU, der WHO und medizinischen Räten in der arabischen Welt akkreditiert sind.",
+        book_consultation: "Kostenlose Beratung buchen",
+        universities_title: "Unsere Partneruniversitäten",
+        georgia: "Georgien",
+        tsu: "Staatliche Universität Tiflis",
+        kyrgyzstan: "Kirgisistan",
+        knmu: "Kirgisische Nationale Medizinische Universität",
+        uzbekistan: "Usbekistan",
+        tashmu: "Medizinische Universität Taschkent",
+        tajikistan: "Tadschikistan",
+        tgm: "Tadschikische Staatliche Medizinische Universität",
+        why_title: "Warum hier Medizin studieren?",
+        global_recognition: "International anerkannte Universitäten",
+        recognition_desc: "Anerkennung in GCC-Ländern, Jordanien, Palästina, Ägypten und mehr.",
+        low_cost: "Geringe Kosten",
+        cost_desc: "Studien- und Lebenshaltungskosten sind ein Bruchteil der westlichen Länder.",
+        arab_support: "Unterstützung für arabische Studierende",
+        support_desc: "Freundliche Lernumgebung mit arabischsprachiger Betreuung.",
+        clinical_training: "Frühes klinisches Training",
+        training_desc: "Praktische Ausbildung in modernen Universitätskliniken.",
+        testimonials_title: "Was unsere Studierenden sagen",
+        testimonial1: "Ohne DR_ES hätte ich meinen Traum nicht verwirklicht. Die Unterstützung vom ersten Tag war hervorragend!",
+        testimonial2: "Der Unterschied zu Kommilitonen, die alleine gingen? Ich habe weder Zeit noch Geld verschwendet!",
+        testimonial3: "Von der ersten kostenlosen Beratung bis zum Visum — alles war reibungslos und einfach.",
+        contact_title: "Warten Sie nicht! Beginnen Sie noch heute Ihre medizinische Reise.",
+        full_name: "Vollständiger Name",
+        phone: "Telefonnummer",
+        country: "Land",
+        specialty: "Gewünschte Fachrichtung",
+        select_specialty: "Fachrichtung auswählen",
+        medicine: "Medizin",
+        dentistry: "Zahnmedizin",
+        pharmacy: "Pharmazie",
+        send_now: "Anfrage senden",
+        copyright: "© 2025 DR_ES. Alle Rechte vorbehalten."
+      },
+      ka: {
+        home: "მთავარი",
+        universities: "უნივერსიტეტები",
+        why: "რატომ ჩვენ?",
+        testimonials: "გამოხმაურებები",
+        contact: "კონტაქტი",
+        hero_title: "დაიწყეთ თქვენი მედიცინის სწავლება ცენტრალურ აზიასა და კავკასიაში!",
+        hero_desc: "ესაზრებათ ექიმი, ფარმაცევტი ან სტომატოლოგის გახდომა, მაგრამ ადგილობრივი პირობები გეშლებათ? <strong>DR_ES</strong>-ში ჩვენ ვხსნით კირგიზეთის, ტაჯიკეთის, უზბეკეთისა და საქართველოს საერთაშორისოდ აღიარებული მედიცინის უნივერსიტეტების კარებს — ხელმისაწვდომი ფასებით და ევროკავშირის, მსოფლიო ჯანდაცვის ორგანიზაციის (WHO) და არაბული ქვეყნების მედიცინის საბჭოების მიერ აკრედიტებული პროგრამებით.",
+        book_consultation: "დაჯავშნეთ უფასო კონსულტაცია ახლავე",
+        universities_title: "ჩვენი პარტნიორი უნივერსიტეტები",
+        georgia: "საქართველო",
+        tsu: "თბილისის სახელმწიფო უნივერსიტეტი",
+        kyrgyzstan: "ყირღიზეთი",
+        knmu: "ყირღიზეთის ეროვნული მედიცინის უნივერსიტეტი",
+        uzbekistan: "უზბეკეთი",
+        tashmu: "თაშკენტის მედიცინის უნივერსიტეტი",
+        tajikistan: "ტაჯიკეთი",
+        tgm: "ტაჯიკეთის სახელმწიფო მედიცინის უნივერსიტეტი",
+        why_title: "რატომ უნდა ისწავლოთ მედიცინა აქ?",
+        global_recognition: "საერთაშორისოდ აღიარებული უნივერსიტეტები",
+        recognition_desc: "აღიარებულია GCC ქვეყნებში, იორდანიაში, პალესტინაში, ეგვიპტეში და სხვ.",
+        low_cost: "დაბალი ხარჯები",
+        cost_desc: "სწავლისა და ცხოვრების ხარჯები დასავლურ ქვეყნებთან შედარებით მცირეა.",
+        arab_support: "არაბ სტუდენტთა მხარდაჭერა",
+        support_desc: "მეგობრული გარემო არაბულენოვანი მხარდაჭერით.",
+        clinical_training: "ადრეული კლინიკური პრაქტიკა",
+        training_desc: "თანამედროვე უნივერსიტეტის კლინიკებში პრაქტიკული გაკვეთილები.",
+        testimonials_title: "რას ამბობენ ჩვენი სტუდენტები",
+        testimonial1: "DR_ES-ის გარეშე ჩემი ოცნება არ აღსრულდებოდა. მხარდაჭერა პირველი დღიდან შესანიშნავი იყო!",
+        testimonial2: "განსხვავება ჩემსა და იმ თანაკურსელებს შორის, ვინც მარტო წავიდნენ? მე არ დამკარგავს არც დრო და არც ფული!",
+        testimonial3: "პირველი უფასო კონსულტაციიდან ვიზის მიღებამდე — ყველაფერი მარტივი და გლუვი იყო.",
+        contact_title: "არ დაელოდოთ! დაიწყეთ თქვენი მედიცინის გზა დღესვე.",
+        full_name: "სრული სახელი",
+        phone: "ტელეფონის ნომერი",
+        country: "ქვეყანა",
+        specialty: "სასურველი სპეციალობა",
+        select_specialty: "აირჩიეთ სპეციალობა",
+        medicine: "მედიცინა",
+        dentistry: "სტომატოლოგია",
+        pharmacy: "ფარმაცია",
+        send_now: "გაგზავნეთ თქვენი მოთხოვნა",
+        copyright: "© 2025 DR_ES. ყველა უფლება დაცულია."
+      }
+    };
+
+    // Mobile Menu
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('active'));
+    });
+
+    // Language Switcher
+    let currentLang = localStorage.getItem('dr_es_lang') || 'ar';
+    const langSwitcher = document.getElementById('langSwitcher');
+    const htmlTag = document.getElementById('htmlTag');
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('dr_es_lang', lang);
+
+      // تحديث الأزرار
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      // تحديث النصوص
+      document.querySelectorAll('[data-key]').forEach(el => {
+        const key = el.dataset.key;
+        if (translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+
+      // تحديث اتجاه الصفحة
+      if (lang === 'ar') {
+        htmlTag.setAttribute('dir', 'rtl');
+        htmlTag.setAttribute('lang', 'ar');
+      } else {
+        htmlTag.setAttribute('dir', 'ltr');
+        htmlTag.setAttribute('lang', lang);
+      }
+    }
+
+    // ربط أزرار اللغة
+    langSwitcher.addEventListener('click', (e) => {
+      if (e.target.classList.contains('lang-btn')) {
+        setLanguage(e.target.dataset.lang);
+      }
+    });
+
+    // تحميل اللغة المحفوظة
+    setLanguage(currentLang);
+
+    // University Slider
+    const slider = document.getElementById('universitySlider');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let currentIndex = 0;
+    const totalSlides = slider.children.length;
+
+    function updateSlider() {
+      slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    nextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % totalSlides;
+      updateSlider();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+      updateSlider();
+    });
+
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % totalSlides;
+      updateSlider();
+    }, 5000);
+
+    // Form Submission → WhatsApp
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const country = document.getElementById('country').value.trim();
+      const specialty = document.getElementById('specialty').value;
+
+      if (name && phone && country && specialty) {
+        const message = `Hello DR_ES, my name is ${name} from ${country}, I'm interested in studying ${specialty}.`;
+        window.open(`https://wa.me/79933388061?text=${encodeURIComponent(message)}`, '_blank');
+      } else {
+        alert(translations[currentLang].send_error || 'Please fill all required fields.');
+      }
+    });
+  </script>
+</body>
+</html>
